@@ -1,6 +1,9 @@
 <h1 align="center" > 
 Büyük Ölçekli Sırt Çantası Problemlerinde Genetik Algoritma ile Dinamik Programlamanın Zaman Karmaşıklığı Karşılaştırması 
 </h1>
+
+<br>
+
 <p align="center">
   Comparative analysis of Dynamic Programming and Genetic Algorithms
   for large-scale 0/1 Knapsack optimization problems.
