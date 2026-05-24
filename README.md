@@ -1,13 +1,12 @@
 <h1 align="center" > 
 Büyük Ölçekli Sırt Çantası Problemlerinde Genetik Algoritma ile Dinamik Programlamanın Zaman Karmaşıklığı Karşılaştırması 
 </h1>
-
 <p align="center">
   Comparative analysis of Dynamic Programming and Genetic Algorithms
   for large-scale 0/1 Knapsack optimization problems.
 </p>
 
----
+<br>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python" />
@@ -18,7 +17,7 @@ Büyük Ölçekli Sırt Çantası Problemlerinde Genetik Algoritma ile Dinamik P
 
 ---
 
-## 📄 Abstract
+## 📄 Özet (Abstract)
 
 Bu bildiri, NP-Hard sınıfında yer alan 0/1 Sırt Çantası probleminin çözümünde kesin sonuç veren Dinamik Programlama ile sezgisel bir yaklaşım olan Genetik Algoritmanın performanslarını karşılaştırmalı olarak analiz etmektedir.
 
@@ -28,6 +27,7 @@ Elde edilen bulgular, veri boyutu **N=10.000** seviyesine ulaştığında Dinami
 
 📘 **Full Academic Paper:** 
 [Algoritma_Analizi_Makale.pdf](paper/Algoritma_Analizi_Makale.pdf)
+
 ---
 
 ## 📖 Proje Hakkında
@@ -110,6 +110,8 @@ Sentetik olarak üretilen veri setlerinde algoritmaların ürettiği değerler v
 └── README.md
     # Proje tanıtım ve sonuç dökümanı
 ```
+
+---
 
 ## 🚀 Kurulum ve Çalıştırma
 Projeyi yerel bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz.
