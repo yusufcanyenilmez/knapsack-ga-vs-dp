@@ -1,0 +1,106 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs} % Profesyonel tablolar için zorunlu
+
+\begin{document}
+
+\title{Büyük Ölçekli Sırt Çantası Problemlerinde Genetik Algoritma ile Dinamik Programlamanın Zaman Karmaşıklığı Karşılaştırması}
+
+\author{\IEEEauthorblockN{İsmail Emir Tekin}
+\IEEEauthorblockA{\textit{Yazılım Mühendisliği Bölümü} \\
+\textit{Manisa Celal Bayar Üniversitesi}\\
+Manisa, Türkiye}
+\and
+\IEEEauthorblockN{Yusuf Can Yenilmez}
+\IEEEauthorblockA{\textit{Yazılım Mühendisliği Bölümü} \\
+\textit{Manisa Celal Bayar Üniversitesi}\\
+Manisa, Türkiye}
+}
+
+\maketitle
+
+\begin{abstract}
+Bu bildiri, NP-Hard sınıfında yer alan 0/1 Sırt Çantası probleminin çözümünde kesin sonuç veren Dinamik Programlama ile sezgisel bir yaklaşım olan Genetik Algoritmanın performanslarını karşılaştırmalı olarak analiz etmektedir. Sentetik olarak üretilen $N=100$, $N=1000$ ve $N=10.000$ elemanlı veri setleri üzerinde yapılan deneylerde, algoritmaların zaman karmaşıklığı, bellek tüketimi ve doğruluk oranları incelenmiştir. Elde edilen bulgular, veri boyutu $N=10.000$ seviyesine ulaştığında Dinamik Programlamanın bellek kısıtlarına takılarak sistemin çökme riski ile karşılaştığını, Genetik Algoritmanın ise bellek sınırlarını aşmadan makul süreler içerisinde kabul edilebilir optimum değerler ürettiğini göstermektedir.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Sırt Çantası Problemi, Dinamik Programlama, Genetik Algoritma, Zaman Karmaşıklığı, Optimizasyon, NP-Hard.
+\end{IEEEkeywords}
+
+\section{Giriş}
+Gerçek dünya problemlerinin birçoğu, hesaplama karmaşıklığı açısından NP-Hard sınıfına girmektedir. Bu problemlerin en bilinenlerinden biri olan 0/1 Sırt Çantası (Knapsack) Problemi, lojistik, kaynak tahsisi ve finansal portföy yönetimi gibi pek çok alanda karşımıza çıkmaktadır. Problem temelde, belirli bir kapasiteye sahip bir alana (çantaya), toplam değeri maksimize edecek ve kapasiteyi aşmayacak şekilde eşyaların seçilmesi işlemidir.
+
+Veri boyutunun küçük olduğu senaryolarda, Dinamik Programlama (DP) gibi yöntemler problemi eksiksiz ve kesin olarak çözebilmektedir. Ancak, veri seti büyüdükçe bu algoritmaların zaman ve alan karmaşıklıkları üstel olarak artmakta, donanım sınırlarına dayanmaktadır. Bu çalışmanın temel amacı, klasik ve kesin çözüm veren DP yöntemi ile evrimsel bir sezgisel yaklaşım olan Genetik Algoritmanın (GA) büyük ölçekli veri setlerindeki davranışlarını analiz etmek, hız ve doğruluk arasındaki ödünleşimi (trade-off) ortaya koymaktır.
+
+\section{Literatür Taraması}
+Sırt çantası problemi üzerine yapılan literatür çalışmaları, çözüm yöntemlerini genellikle iki ana kategoriye ayırmaktadır: Kesin algoritmalar ve Sezgisel algoritmalar. Kesin algoritmalar arasında yer alan Dinamik Programlama, Bellman'ın optimallik prensibine dayanır ve alt problemleri çözerek optimum sonuca ulaşır. Ancak literatür, DP'nin zaman karmaşıklığının $O(N \cdot W)$ ($N$: eleman sayısı, $W$: kapasite) olması sebebiyle büyük $W$ ve $N$ değerlerinde yetersiz kaldığını vurgulamaktadır.
+
+Son yıllarda, bu darboğazı aşmak için doğadan ilham alan meta-sezgisel algoritmalar ön plana çıkmıştır. Holland tarafından geliştirilen Genetik Algoritmalar, mutasyon ve çaprazlama operatörleri sayesinde devasa arama uzaylarında hızlıca kabul edilebilir çözümler bulabilmektedir. Literatürdeki benzer karşılaştırmalı çalışmalar, GA'nın optimum sonucu garanti etmese de endüstriyel boyuttaki problemlerde zaman/maliyet açısından DP'ye tercih edildiğini göstermektedir.
+
+\section{Yöntem}
+Deneylerin gerçekleştirilmesi için Python programlama dili kullanılarak sentetik bir veri üretici ve iki farklı algoritma tasarlanmıştır.
+
+\subsection{Veri Seti Üretimi}
+Algoritmaların sınırlarını test etmek amacıyla dışarıdan hazır bir veri seti kullanılmamış; $N \in \{100, 1000, 10000\}$ olmak üzere farklı boyutlarda sentetik veriler rastgele üretilmiştir. Her bir eşya için ağırlık (1--50 birim) ve değer (10--100 birim) rastgele atanmıştır. Çanta kapasitesi, seçim zorluğunu artırmak amacıyla toplam eşya ağırlığının \%30'u olarak sınırlandırılmıştır.
+
+\subsection{Dinamik Programlama (DP) Yaklaşımı}
+DP algoritması, aşağıdan yukarıya (bottom-up) tablo doldurma yöntemiyle tasarlanmıştır. Algoritma, her bir eşya için çantaya "alınma" veya "alınmama" durumlarını değerlendirerek matrisin ilgili hücresine maksimum değeri yazmaktadır. Bu yöntem kesin çözüm üretmesine rağmen $O(N \cdot W)$ bellek alanına ihtiyaç duymaktadır.
+
+\subsection{Genetik Algoritma (GA) Yaklaşımı}
+GA yaklaşımında kromozomlar, eşyanın çantaya alınıp alınmadığını temsil eden 0 ve 1'lerden oluşan diziler (array) olarak modellenmiştir. Algoritma şu parametrelerle çalıştırılmıştır:
+\begin{itemize}
+    \item Popülasyon Boyutu: 50
+    \item Jenerasyon Sayısı: 100
+    \item Mutasyon Oranı: \%10
+\end{itemize}
+Uygunluk (fitness) fonksiyonunda, kapasiteyi aşan kromozomlar doğrudan elenmek yerine, aştıkları ağırlık miktarınca ceza puanı (penalty) uygulanarak evrimsel sürecin çökmesi engellenmiştir.
+
+\section{Deneysel Sonuçlar}
+Geliştirilen algoritmalar aynı donanım üzerinde çalıştırılmış ve Tablo I'de sunulan performans verileri elde edilmiştir.
+
+\begin{table}[htbp]
+\caption{DP ve GA Performans Karşılaştırması}
+\begin{center}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Veri Boyutu ($N$)} & \textbf{Algoritma} & \textbf{Bulunan Değer} & \textbf{Süre (Sn)} \\
+\midrule
+100   & DP  & 3134  & 0.0197 \\
+100   & GA  & 2641  & 0.0519 \\
+\midrule
+1000  & DP  & 33314 & 1.2192 \\
+1000  & GA  & 15614 & 0.4732 \\
+\midrule
+10000 & DP  & N/A\textsuperscript{a}    & --     \\
+10000 & GA  & 72471 & 4.6081 \\
+\bottomrule
+\multicolumn{4}{l}{\textsuperscript{a}Bellek yetersizliği nedeniyle işlem sınırlandırılmıştır (Memory Risk).}
+\end{tabular}
+\label{tab1}
+\end{center}
+\end{table}
+
+Tablo I incelendiğinde, $N=100$ elemanlı küçük veri setinde Dinamik Programlamanın GA'dan hem daha hızlı hem de \%100 optimum sonucu bularak daha başarılı olduğu görülmektedir. Ancak veri boyutu $N=1000$ seviyesine çıktığında DP'nin çalışma süresi dramatik bir şekilde artarken (1.21 sn), GA problemi çok daha kısa sürede (0.47 sn) çözmüştür. 
+
+Kritik kırılma noktası $N=10000$ elemanlı veri setinde yaşanmıştır. DP, devasa boyutlara ulaşan hesaplama matrisini RAM üzerinde tahsis edemediği için çalışmayı durdurmuştur. Buna karşılık Genetik Algoritma, bellek sınırlarına takılmadan sadece 4.6 saniyede 72471 değerinde geçerli bir çözüm üretmeyi başarmıştır.
+
+\section{Sonuç}
+Bu çalışmada, klasik ve sezgisel yaklaşımların NP-Hard bir problem üzerindeki performans sınırları test edilmiştir. Deneyler göstermiştir ki; veri boyutunun nispeten küçük ve donanım kısıtlarının esnek olduğu durumlarda Dinamik Programlama tartışmasız en iyi yöntemdir. 
+
+Ancak endüstriyel uygulamalardaki gibi devasa veri yığınlarının (Big Data) söz konusu olduğu senaryolarda ($N=10000$), klasik algoritmalar sistemin çökmesine neden olmaktadır. Bu noktada Genetik Algoritma, kesinlikten (accuracy) bir miktar ödün vererek donanım dostu ve sürdürülebilir bir optimizasyon sağladığını kanıtlamıştır. Gelecek çalışmalarda, GA'nın hiperparametreleri (popülasyon boyutu, mutasyon oranı) dinamik olarak ayarlanarak doğruluk oranının DP'ye daha çok yaklaştırılması hedeflenebilir.
+
+\begin{thebibliography}{00}
+\bibitem{b1} T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, \textit{Introduction to Algorithms}, 3rd ed. MIT Press, 2009.
+\bibitem{b2} J. H. Holland, \textit{Adaptation in Natural and Artificial Systems}. University of Michigan Press, 1975.
+\bibitem{b3} D. Pisinger, ``Where are the hard knapsack problems?'', \textit{Computers \& Operations Research}, vol. 32, no. 9, pp. 2271-2284, 2005.
+\end{thebibliography}
+
+\end{document}

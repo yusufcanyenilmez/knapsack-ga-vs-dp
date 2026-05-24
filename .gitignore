@@ -1,0 +1,23 @@
+# Python Sanal Ortamları (Virtual Environments)
+.venv/
+venv/
+ENV/
+env/
+
+# Editör ve IDE Ayarları
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Python Derleme Dosyaları
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# İşletim Sistemi Dosyaları
+.DS_Store
+Thumbs.db
